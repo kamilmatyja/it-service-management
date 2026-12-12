@@ -10,7 +10,7 @@ from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from pydantic import BaseModel, Field, ConfigDict, field_serializer, field_validator
-import time
+import time as time_module
 import httpx
 from urllib.parse import quote
 from prometheus_client import Histogram, generate_latest
@@ -622,7 +622,7 @@ REQUEST_DURATION = Histogram(
 
 @app.middleware("http")
 async def prometheus_middleware(request: Request, call_next):
-    start_time = time.perf_counter()
+    start_time = time_module.perf_counter()
     status_code = 500
     try:
         response = await call_next(request)
@@ -631,7 +631,7 @@ async def prometheus_middleware(request: Request, call_next):
         status_code = 500
         raise e
     finally:
-        duration = time.perf_counter() - start_time
+        duration = time_module.perf_counter() - start_time
         route = request.scope.get("route")
 
         # Zapobieganie eksplozji kardynalności - zbieramy szablon (np. /tickets/{id}) lub "unmatched"

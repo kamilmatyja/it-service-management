@@ -1,0 +1,7 @@
+{"target":"DynamoDB_20120810.CreateTable","body":{"TableName":"ticket_updates","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket_id","AttributeType":"S"},{"AttributeName":"sequence","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket_id","KeyType":"HASH"},{"AttributeName":"sequence","KeyType":"RANGE"}]}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"ticket_updates","Item":{"ticket_id":{"S":"T-100"},"sequence":{"N":"1"},"update":{"S":"VPN access issue opened"}}}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"ticket_updates","Item":{"ticket_id":{"S":"T-100"},"sequence":{"N":"2"},"update":{"S":"Password reset completed"}}}}
+{"target":"DynamoDB_20120810.GetItem","body":{"TableName":"ticket_updates","Key":{"ticket_id":{"S":"T-100"},"sequence":{"N":"2"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.Query","body":{"TableName":"ticket_updates","KeyConditionExpression":"ticket_id = :ticket_id","ExpressionAttributeValues":{":ticket_id":{"S":"T-100"}},"ConsistentRead":true}}
+{"target":"DynamoDB_20120810.PutItem","body":{"TableName":"ticket_updates","Item":{"ticket_id":{"S":"T-100"},"sequence":{"N":"2"},"update":{"S":"duplicate update"}},"ConditionExpression":"attribute_not_exists(ticket_id)"}}
+{"target":"DynamoDB_20120810.DeleteTable","body":{"TableName":"ticket_updates"}}

@@ -1,0 +1,7 @@
+{"TableDescription":{"TableName":"ticket_updates","BillingMode":"PAY_PER_REQUEST","AttributeDefinitions":[{"AttributeName":"ticket_id","AttributeType":"S"},{"AttributeName":"sequence","AttributeType":"N"}],"KeySchema":[{"AttributeName":"ticket_id","KeyType":"HASH"},{"AttributeName":"sequence","KeyType":"RANGE"}],"CreationDateTime":1797076882.539,"TableStatus":"ACTIVE","TableId":"bfaed3b0-f623-11f1-a768-857ffa246d0f"}}
+{}
+{}
+{"Item":{"ticket_id":{"S":"T-100"},"sequence":{"N":"2"},"update":{"S":"Password reset completed"}}}
+{"Count":2,"ScannedCount":2,"Items":[{"ticket_id":{"S":"T-100"},"sequence":{"N":"1"},"update":{"S":"VPN access issue opened"}},{"ticket_id":{"S":"T-100"},"sequence":{"N":"2"},"update":{"S":"Password reset completed"}}]}
+{"__type":"com.amazonaws.dynamodb.v20120810#ConditionalCheckFailedException","message":"The conditional request failed"}
+{"TableDescription":{"TableName":"ticket_updates","TableSizeBytes":0,"TableStatus":"DELETING","TableArn":"arn:scylla:alternator:alternator_ticket_updates:scylla:table/ticket_updates","TableId":"bfaed3b0-f623-11f1-a768-857ffa246d0f","BillingModeSummary":{"LastUpdateToPayPerRequestDateTime":1797076882.539,"BillingMode":"PAY_PER_REQUEST"},"ProvisionedThroughput":{"ReadCapacityUnits":0,"WriteCapacityUnits":0,"NumberOfDecreasesToday":0},"WarmThroughput":{"ReadUnitsPerSecond":0,"WriteUnitsPerSecond":0,"Status":"DELETING"}}}
